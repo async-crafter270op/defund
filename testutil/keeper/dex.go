@@ -17,7 +17,7 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-func TestDexKeeper(t testing.TB) (keeper.Keeper, sdk.Context) {
+func TestDexKeeper(t testing.TB) (keeper.Keeper, sdk.Context, *app.App) {
 	storeKey := storetypes.NewKVStoreKey(types.StoreKey)
 
 	db := dbm.NewMemDB()
@@ -40,5 +40,5 @@ func TestDexKeeper(t testing.TB) (keeper.Keeper, sdk.Context) {
 	// Initialize params
 	k.SetParams(ctx, types.DefaultParams())
 
-	return k, ctx
+	return k, ctx, app
 }
